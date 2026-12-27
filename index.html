@@ -1,0 +1,486 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+
+<title>MARKET LOAD KING | Cricket Updates</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #f5c85b;
+  --bright: #ffe9a0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow-x: hidden;
+  color: #f8f7f2;
+  font-family: Rajdhani, sans-serif;
+
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(245,200,91,.17), transparent 38%),
+    radial-gradient(ellipse at 90% 90%, rgba(255,255,255,.07), transparent 35%),
+    linear-gradient(145deg, #030303, #171717 52%, #050505);
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.wrap {
+  width: min(100%, 430px);
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  padding: 25px 19px 17px;
+
+  border: 1px solid rgba(245,200,91,.48);
+  border-radius: 25px;
+
+  background:
+    linear-gradient(155deg, rgba(35,35,35,.97), rgba(8,8,8,.98) 68%);
+
+  box-shadow:
+    0 0 30px rgba(245,200,91,.14),
+    0 20px 55px rgba(0,0,0,.65),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.panel:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 190%;
+  height: 90px;
+  top: -38px;
+  left: -45%;
+  transform: rotate(-13deg);
+
+  background:
+    linear-gradient(90deg, transparent, rgba(255,235,170,.13), transparent);
+
+  animation: sweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 13px;
+  border: 1px solid rgba(245,200,91,.5);
+  border-radius: 30px;
+
+  color: var(--bright);
+  background: rgba(245,200,91,.08);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 11px var(--gold);
+  animation: pulse 1.4s infinite;
+}
+
+/* KING CROWN */
+
+.crown {
+  width: 104px;
+  height: 104px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 20px auto 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,233,160,.9);
+
+  background:
+    radial-gradient(
+      circle at 35% 25%,
+      #fff3bd 0%,
+      #d6a83f 24%,
+      #4a3510 57%,
+      #111 75%
+    );
+
+  box-shadow:
+    0 0 19px rgba(245,200,91,.45),
+    0 0 40px rgba(245,200,91,.16),
+    inset 0 0 18px rgba(255,255,255,.18);
+
+  animation: crownGlow 3s ease-in-out infinite;
+}
+
+.crown svg {
+  width: 55px;
+  height: 55px;
+  fill: #17120a;
+  filter: drop-shadow(0 2px 1px rgba(255,255,255,.35));
+}
+
+/* CHANNEL NAME */
+
+h1 {
+  margin: 0;
+
+  font-family: Anton, sans-serif;
+  font-size: clamp(37px, 10.5vw, 49px);
+  line-height: .99;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fffdf1 0%,
+      #ffe59a 28%,
+      #e6b63f 62%,
+      #fff0b7 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 0 11px rgba(245,200,91,.3));
+}
+
+.subtitle {
+  margin: 10px 0 17px;
+  color: #d2d0c9;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+/* HIGHLIGHTS */
+
+.highlights {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+.chip {
+  padding: 7px 10px;
+
+  border: 1px solid rgba(245,200,91,.3);
+  border-radius: 8px;
+
+  color: #f7e7bc;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(245,200,91,.12),
+      rgba(255,255,255,.035)
+    );
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .9px;
+}
+
+.chip.white {
+  color: #f5f4ef;
+  border-color: rgba(255,255,255,.2);
+}
+
+/* JOIN BUTTON */
+
+.join-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 59px;
+  padding: 14px 17px;
+
+  border: 1px solid rgba(255,250,220,.85);
+  border-radius: 13px;
+
+  color: #171107;
+
+  background:
+    linear-gradient(
+      105deg,
+      #fff0a8,
+      #e8bd4e 42%,
+      #fff0ae
+    );
+
+  box-shadow:
+    0 0 20px rgba(245,200,91,.34),
+    0 7px 0 #76551a,
+    0 14px 25px rgba(0,0,0,.42);
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+
+  animation: buttonGlow 2.2s ease-in-out infinite;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.join-btn:active {
+  transform: translateY(3px) scale(.985);
+  filter: brightness(1.08);
+}
+
+.telegram-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.note {
+  margin: 15px 0 0;
+  color: #aaa79e;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+/* FOOTER BRANDING */
+
+.footer {
+  margin-top: 18px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(245,200,91,.17);
+
+  color: #aaa69a;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer a {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 0 9px rgba(245,200,91,.45);
+}
+
+/* SHINY PARTICLES */
+
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+
+  background: #fff0ae;
+  box-shadow: 0 0 10px 2px rgba(245,200,91,.7);
+
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.s1 { top: 20%; left: 8%; }
+.s2 { top: 38%; right: 8%; animation-delay: 1s; }
+.s3 { bottom: 19%; left: 12%; animation-delay: 2s; }
+
+/* ANIMATIONS */
+
+@keyframes pulse {
+  50% {
+    opacity: .45;
+    transform: scale(.75);
+  }
+}
+
+@keyframes crownGlow {
+  50% {
+    box-shadow:
+      0 0 26px rgba(245,200,91,.62),
+      0 0 48px rgba(245,200,91,.22),
+      inset 0 0 18px rgba(255,255,255,.18);
+  }
+}
+
+@keyframes buttonGlow {
+  50% {
+    box-shadow:
+      0 0 27px rgba(245,200,91,.55),
+      0 7px 0 #76551a,
+      0 14px 25px rgba(0,0,0,.42);
+  }
+}
+
+@keyframes sweep {
+  0%,100% {
+    transform: translateX(-12%) rotate(-13deg);
+    opacity: .2;
+  }
+  50% {
+    transform: translateX(12%) rotate(-13deg);
+    opacity: .8;
+  }
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+    opacity: .35;
+  }
+  50% {
+    transform: translateY(-12px);
+    opacity: 1;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:360px) {
+  .panel {
+    padding: 21px 15px 15px;
+  }
+
+  .crown {
+    width: 94px;
+    height: 94px;
+  }
+
+  h1 {
+    font-size: 37px;
+  }
+
+  .chip {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<section class="panel">
+
+<span class="spark s1"></span>
+<span class="spark s2"></span>
+<span class="spark s3"></span>
+
+<div class="eyebrow">
+  <span class="live-dot"></span>
+  Cricket Match Desk
+</div>
+
+<div class="crown" aria-hidden="true">
+  <svg viewBox="0 0 24 24">
+    <path d="M3 19h18l1-11-5.5 4L12 4 7.5 12 2 8l1 11Zm1.2 2h15.6v1H4.2v-1Z"/>
+  </svg>
+</div>
+
+<h1>MARKET LOAD KING</h1>
+
+<p class="subtitle">
+  Cricket • Toss • Match Updates
+</p>
+
+<div class="highlights">
+  <span class="chip">TOSS UPDATES</span>
+  <span class="chip white">MATCH ANALYSIS</span>
+  <span class="chip">CRICKET INSIGHTS</span>
+</div>
+
+<!-- TELEGRAM JOIN BUTTON -->
+ <a
+  class="join-btn"
+  href="https://t.me/+yUZ0sE7v1bY4ZWFl"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Join MARKET LOAD KING on Telegram"
+>
+  <svg class="telegram-icon" viewBox="0 0 24 24">
+    <path d="M21.7 4.3 18.5 20c-.2 1.1-.8 1.3-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 14.2l-4.5-1.4c-1-.3-1-1 .2-1.5L20.4 4.1c.9-.3 1.6.2 1.3.2Z"/>
+  </svg>
+
+  JOIN TELEGRAM
+</a>
+
+<p class="note">
+  Your cricket updates, all in one place
+</p>
+
+<!-- CLICKABLE ADMIN BRANDING -->
+
+<div class="footer">
+  Ads managed by
+
+  <a
+    href="https://t.me/selix_owner"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    @selix_owner
+  </a>
+</div>
+
+</section>
+</main>
+
+</body>
+</html>
